@@ -1,14 +1,26 @@
 version: 2
 updates:
+  # Majors (Next 16, ArcGIS 5, TypeScript 7, ESLint 10) need code changes; review them by hand.
   - package-ecosystem: npm
     directory: /web
     schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
-      arcgis: { patterns: ["@arcgis/*"] }
-      next: { patterns: ["next", "react", "react-dom", "eslint-config-next"] }
+      web-minor-patch:
+        update-types: ["minor", "patch"]
   - package-ecosystem: pip
     directory: /etl
     schedule: { interval: weekly }
+    open-pull-requests-limit: 3
+    groups:
+      etl:
+        update-types: ["minor", "patch"]
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ["*"]
