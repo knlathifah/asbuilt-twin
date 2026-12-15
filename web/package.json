@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@arcgis/core": "^4.34.8",
+    "@arcgis/core": "^5.2.13",
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
