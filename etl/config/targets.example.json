@@ -1,0 +1,6 @@
+{
+  "ChilledWaterMain": "https://gis.example.com/server/rest/services/Hosted/District7/FeatureServer/0",
+  "Valve": "https://gis.example.com/server/rest/services/Hosted/District7/FeatureServer/1",
+  "EnergyTransferStation": "https://gis.example.com/server/rest/services/Hosted/District7/FeatureServer/2",
+  "CoolingPlant": "https://gis.example.com/server/rest/services/Hosted/District7/FeatureServer/3"
+}

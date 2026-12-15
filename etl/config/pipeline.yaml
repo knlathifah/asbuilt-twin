@@ -1,0 +1,48 @@
+# CAD-to-GIS mapping for the District 7 district-cooling as-built drawings.
+# Coordinates in the drawings are UTM zone 40N metres (EPSG:32640).
+
+source_crs: "EPSG:32640"
+web_crs: "EPSG:4326"
+
+snap_tolerance_m: 0.5
+# Fail the run when more than this share of features is quarantined.
+max_error_rate: 0.10
+
+# minx, miny, maxx, maxy in source_crs; anything outside is a georeferencing error.
+site_extent: [314800, 2754800, 317600, 2756800]
+
+ignore_layers:
+  - "^0$"
+  - "^DEFPOINTS$"
+  - "^TEXT-"
+  - "^DIM-"
+
+layers:
+  - pattern: "^DC-PIPE-(?P<flow>SUPPLY|RETURN)-DN(?P<diameter_mm>[0-9]+)$"
+    feature_class: ChilledWaterMain
+    geometry: line
+    attributes:
+      flow: { source: layer_group, required: true, domain: [SUPPLY, RETURN] }
+      diameter_mm: { source: layer_group, type: int, required: true, range: [50, 1400] }
+
+  - pattern: "^DC-VALVE$"
+    feature_class: Valve
+    geometry: point
+    attributes:
+      asset_id: { source: block_attrib, tag: ASSET_ID, required: true, unique: true }
+      valve_type: { source: block_attrib, tag: TYPE, required: true, domain: [ISOLATION, CONTROL, AIR_RELEASE] }
+      status: { source: block_attrib, tag: STATUS, default: OPEN, domain: [OPEN, CLOSED] }
+
+  - pattern: "^DC-ETS$"
+    feature_class: EnergyTransferStation
+    geometry: point
+    attributes:
+      asset_id: { source: block_attrib, tag: ASSET_ID, required: true, unique: true }
+      building: { source: block_attrib, tag: BUILDING, required: true }
+      capacity_rt: { source: block_attrib, tag: CAPACITY_RT, type: int, required: true, range: [50, 5000] }
+
+  - pattern: "^DC-PLANT$"
+    feature_class: CoolingPlant
+    geometry: polygon
+    attributes:
+      name: { source: static, value: "District 7 Cooling Plant" }

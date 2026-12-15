@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d0d0d;
+  --color-surface: #141414;
+  --color-surface-2: #1b1b1b;
+  --color-line: #262626;
+  --color-control: #6b6b6b;
+  --color-fg: #ffffff;
+  --color-fg-2: #b0b0b0;
+  --color-fg-3: #8c8c8c;
+
+  /* Chilled water supply runs cold, return runs warm: the two brand colors come from the data. */
+  --color-supply: #4cc3e6;
+  --color-supply-hover: #7dd6ef;
+  --color-return: #e58a3a;
+  --color-qa-error: #f0525b;
+  --color-qa-warning: #e8c547;
+
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(60rem 30rem at 50% -10rem, rgb(76 195 230 / 0.10), transparent 70%),
+      var(--color-bg);
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for],
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-supply);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-supply);
+    color: var(--color-bg);
+  }
+}
+
+/* SVG noise, not a raster: keeps the page weight flat. */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ArcGIS widgets ship rounded, light-on-dark defaults; square them to match the page. */
+.twin-map .esri-widget,
+.twin-map .esri-widget--button,
+.twin-map .esri-popup__main-container {
+  border-radius: 0;
+  font-family: var(--font-sans);
+}
